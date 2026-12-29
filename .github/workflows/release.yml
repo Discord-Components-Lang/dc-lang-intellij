@@ -14,7 +14,6 @@ jobs:
         include:
           - {os: ubuntu-24.04, target: linux-x64}
           - {os: ubuntu-24.04-arm, target: linux-arm64}
-          - {os: macos-15-intel, target: darwin-arm64}
           - {os: macos-15-intel, target: darwin-x64}
           - {os: windows-2025, target: win32-x64}
     runs-on: ${{ matrix.os }}
@@ -34,12 +33,18 @@ jobs:
           mkdir -p bin
           cp server/target/release/dcl-lsp${{ runner.os == 'Windows' && '.exe' || '' }} bin/
       - name: Cross-compile for Apple Silicon after native tests
-        if: matrix.target == 'darwin-arm64'
+        if: matrix.target == 'darwin-x64'
         run: |
           rustup target add aarch64-apple-darwin
           cargo build --manifest-path server/Cargo.toml --locked --release -p dc-lang-lsp --target aarch64-apple-darwin
-          cp server/target/aarch64-apple-darwin/release/dcl-lsp bin/
-          lipo bin/dcl-lsp -verify_arch arm64
+          mkdir -p arm64
+          cp server/target/aarch64-apple-darwin/release/dcl-lsp arm64/
+          lipo arm64/dcl-lsp -verify_arch arm64
+      - uses: actions/upload-artifact@v4
+        if: matrix.target == 'darwin-x64'
+        with:
+          name: darwin-arm64
+          path: arm64/dcl-lsp
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.target }}

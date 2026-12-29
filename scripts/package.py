@@ -1,4 +1,5 @@
 """Repack the tested JVM plugin with one native binary per supported platform."""
+from copy import copy
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
@@ -16,7 +17,7 @@ with ZipFile(Path('build/distributions') / base) as template:
                 if entry.filename.endswith('/bin/dcl-lsp'):
                     result.write(binary, 'Discord Components Lang/bin/' + binary.name)
                 else:
-                    result.writestr(entry, template.read(entry))
+                    result.writestr(copy(entry), template.read(entry))
         with ZipFile(package) as check:
             assert check.testzip() is None
             assert check.read('Discord Components Lang/bin/' + binary.name) == binary.read_bytes()
