@@ -34,6 +34,7 @@
         <typedHandler implementation="dev.ynovka.dc.DcFormatting$Typing"/>
         <copyPastePreProcessor implementation="dev.ynovka.dc.DcFormatting$Paste"/>
         <lang.syntaxHighlighterFactory language="DiscordComponent" implementationClass="dev.ynovka.dc.Editing$Colors"/>
+        <completion.contributor language="DiscordComponent" implementationClass="dev.ynovka.dc.Suggestions"/>
         <lang.commenter language="DiscordComponent" implementationClass="dev.ynovka.dc.Editing$Comments"/>
         <lang.braceMatcher language="DiscordComponent" implementationClass="dev.ynovka.dc.Editing$Braces"/>
     </extensions>

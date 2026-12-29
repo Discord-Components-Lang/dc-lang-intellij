@@ -148,6 +148,18 @@ public final class Tests {
         return change(source,true).load(null,Map.of()).result();
     }
 
+    static void typing() {
+        for(String gap: List.of("","  ","\t","   \t")) {
+            String input="    action_row {"+gap+"}";
+            var split=DcFormatting.split(input,0,16+gap.length()/2);
+            check(split!=null && split.replacement().equals("\n\t\t\n\t") && split.caret()==19,split);
+        }
+        String quoted="text(\"{  }\")";
+        check(DcFormatting.split(quoted,0,8)==null,"interpolation is not a block");
+        check(DcFormatting.tabs("    text(\"    \")\n        text(x)").equals("\ttext(\"    \")\n\t\ttext(x)"),"tabs");
+    }
+
+
     public static void main(String[] args) throws Exception {
         var root = Disposer.newDisposable();
         var process = new ProcessBuilder(System.getProperty("dcl.server")).redirectError(ProcessBuilder.Redirect.INHERIT).start();
@@ -183,6 +195,7 @@ public final class Tests {
             GalleryTests.run();
             markdownPrefixes();
             timestamps();
+            typing();
             for (int i=0;i<4;i++) for(boolean mobile:List.of(false,true))
                 Files.writeString(Path.of("build/previews/Theme"+i+(mobile?"-mobile":"")+".html"),
                     Preview.html(evaluate(Files.readString(Path.of("examples/Reference.dc"))),mobile,i));

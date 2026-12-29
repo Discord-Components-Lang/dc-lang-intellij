@@ -1,17 +1,13 @@
 package dev.ynovka.dc;
 
 import com.intellij.lang.*;
-import com.intellij.lang.annotation.*;
-import com.intellij.lang.folding.*;
 import com.intellij.lexer.Lexer;
-import com.intellij.openapi.editor.Document;
 import com.intellij.openapi.editor.colors.TextAttributesKey;
 import com.intellij.openapi.fileTypes.*;
 import com.intellij.openapi.project.*;
 import com.intellij.openapi.vfs.VirtualFile;
 import com.intellij.psi.*;
 import com.intellij.psi.tree.IElementType;
-import java.util.*;
 import static dev.ynovka.dc.DcTypes.*;
 
 import static com.intellij.openapi.editor.DefaultLanguageHighlighterColors.*;

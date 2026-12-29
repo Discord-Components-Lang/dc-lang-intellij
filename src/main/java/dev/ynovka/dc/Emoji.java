@@ -1,11 +1,9 @@
 package dev.ynovka.dc;
 
-import com.intellij.lang.ASTNode;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.regex.*;
-import static dev.ynovka.dc.DcTypes.*;
 
 
 /** Apply shortcuts only at the destination field, after parameter interpolation. */
