@@ -1,0 +1,8 @@
+message ${NAME} {
+	container(color=hex("#5865F2")) {
+		text("# Привет, игрок!")
+		action_row {
+			primary("Продолжить", "continue")
+		}
+	}
+}

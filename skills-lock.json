@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "readme-craft": {
+      "commit": "7bcde93a01b4834eb5974fa457a0c241064c4429",
+      "computedHash": "e9229151c06247ea52350bd9bd000bc37dd19b3fb34b706ad445e122dbabb2b2",
+      "skillPath": "SKILL.md",
+      "source": "motiful/readme-craft",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

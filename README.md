@@ -1,0 +1,36 @@
+**English** · [Русский](README.ru.md)
+
+# Discord Components Lang · IntelliJ Platform
+
+Write Discord Components V2 messages and modals in .dc files. Preview edits before saving and export the rendered JSON.
+
+## Install
+
+Download the archive for your OS and CPU from [Releases](https://github.com/Discord-Components-Lang/dc-lang-intellij/releases). It includes dcl-lsp. No Rust installation is needed. Use **Settings → Plugins → Install Plugin from Disk** and select the ZIP. Requires build 263+ with the platform LSP module. If 0.4.1 is installed, remove it before installing 0.1.0. Both use the same plugin ID.
+
+## Try Welcome.dc
+
+```dc
+message Welcome(name: String) {
+    text("Hello, $name!")
+}
+```
+
+Select a template in the split editor. Edit the JSON parameters, switch between desktop and mobile or choose one of four themes. Copy JSON from the toolbar. JCEF falls back to a native preview. Place local media in an attachments directory at the project root or beside the template.
+
+Set the arguments to `{"name":"Ada"}` to see **Hello, Ada!**
+
+The server provides diagnostics, completion, hover, signatures, definitions, references, rename, formatting, semantic tokens, quick fixes, folding and document symbols. Rename is local to the file. Update external argument keys separately.
+
+[Examples](examples) · [Component reference](docs/REFERENCE.md) · [Twemoji](https://github.com/jdecked/twemoji) © Twitter and contributors, CC BY 4.0
+
+## Build and test
+
+Set DCL_LSP to an absolute path for a custom protocol 1 server. To build from source, clone [dc-lang-rust](https://github.com/Discord-Components-Lang/dc-lang-rust) beside this repository. Use the RustRover 2026.3.1.1 JBR (Java 25). Set -PideHome to the IDE directory and -PdclServer to the server binary if needed. The ZIP appears in build/distributions.
+
+```sh
+cargo build --manifest-path ../dc-lang-rust/Cargo.toml --release --locked -p dc-lang-lsp
+JAVA_HOME=/opt/rustrover/jbr ./gradlew sdkTests buildPlugin
+```
+
+[Release notes](CHANGELOG.md) · [Apache-2.0](LICENSE)

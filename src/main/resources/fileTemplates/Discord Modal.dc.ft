@@ -1,0 +1,5 @@
+modal ${NAME}(title="Обратная связь", custom_id="feedback") {
+	label("Сообщение") {
+		paragraph("message", max_length=1000)
+	}
+}

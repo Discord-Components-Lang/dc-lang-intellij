@@ -1,0 +1,15 @@
+.DS_Store
+.gradle
+.idea
+.intellijPlatform
+.kotlin
+build
+out
+.idea/
+.vscode/
+.env
+.env.*
+*.iml
+
+/packages/
+/servers/

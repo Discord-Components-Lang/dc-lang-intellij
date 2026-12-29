@@ -1,0 +1,40 @@
+<idea-plugin>
+    <id>dev.ynovka.discord.component</id>
+    <name>Discord Components Lang</name>
+    <vendor>Discord Components Lang</vendor>
+    <description><![CDATA[
+        <p>Write Discord Components V2 messages and modals in .dc files. Includes semantic highlighting,
+        contextual completion, validation, formatting, navigation, a split desktop
+        and mobile preview with four Discord themes, and JSON export.</p>
+    ]]></description>
+    <change-notes><![CDATA[
+        <p>0.1.0 · Rust language server, live preview and JSON export. Twemoji graphics © Twitter and contributors, CC BY 4.0.</p>
+    ]]></change-notes>
+    <depends>com.intellij.modules.lsp</depends>
+    <extensions defaultExtensionNs="com.intellij.platform.lsp">
+        <serverSupportProvider implementation="dev.ynovka.dc.DcLsp"/>
+    </extensions>
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lang</depends>
+    <depends optional="true" config-file="dc-jcef.xml">com.intellij.modules.jcef</depends>
+    <applicationListeners>
+        <listener class="dev.ynovka.dc.DcUnloadListener" topic="com.intellij.ide.plugins.DynamicPluginListener"/>
+    </applicationListeners>
+    <extensionPoints>
+        <extensionPoint name="previewBrowser" interface="dev.ynovka.dc.PreviewBrowser" dynamic="true"/>
+    </extensionPoints>
+    <extensions defaultExtensionNs="com.intellij">
+        <fileEditorProvider implementation="dev.ynovka.dc.PreviewProvider"/>
+        <fileType name="Discord Component" language="DiscordComponent" extensions="dc"
+                  implementationClass="dev.ynovka.dc.DcLanguage$FileType" fieldName="INSTANCE"/>
+        <lang.parserDefinition language="DiscordComponent" implementationClass="dev.ynovka.dc.DcDefinition"/>
+        <fileIndentOptionsProvider implementation="dev.ynovka.dc.DcFormatting$Options" order="first"/>
+        <editorActionHandler action="EditorChooseLookupItem" implementationClass="dev.ynovka.dc.DcFormatting$Choose"/>
+        <enterHandlerDelegate implementation="dev.ynovka.dc.DcFormatting$Enter" order="first"/>
+        <typedHandler implementation="dev.ynovka.dc.DcFormatting$Typing"/>
+        <copyPastePreProcessor implementation="dev.ynovka.dc.DcFormatting$Paste"/>
+        <lang.syntaxHighlighterFactory language="DiscordComponent" implementationClass="dev.ynovka.dc.Editing$Colors"/>
+        <lang.commenter language="DiscordComponent" implementationClass="dev.ynovka.dc.Editing$Comments"/>
+        <lang.braceMatcher language="DiscordComponent" implementationClass="dev.ynovka.dc.Editing$Braces"/>
+    </extensions>
+</idea-plugin>

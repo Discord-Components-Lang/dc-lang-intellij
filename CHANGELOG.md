@@ -1,0 +1,5 @@
+# Discord Components Lang 0.1.0
+
+The IntelliJ plugin starts a new version series with the original plugin ID. Remove 0.4.1 before installing this ZIP. Requires build 263+ with LSP. JCEF and native preview support four themes, mobile layout, local attachments and emoji.
+
+Includes dcl-lsp 0.1.0 (DC Lang 0.4.0, protocol 1). Live diagnostics, completion, navigation, refactoring, formatting and preview use unsaved buffers. Choose the asset matching your OS and CPU. No Rust toolchain required.

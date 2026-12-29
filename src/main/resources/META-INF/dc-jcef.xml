@@ -1,0 +1,5 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="dev.ynovka.discord.component">
+        <previewBrowser implementation="dev.ynovka.dc.CefPreviewBrowser"/>
+    </extensions>
+</idea-plugin>
