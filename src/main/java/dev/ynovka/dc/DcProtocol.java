@@ -60,6 +60,7 @@ public final class DcProtocol {
     Page load(String selected, Map<String,Map<String,Object>> values) {
         var names = query(s -> s.templates(Map.of("textDocument",document))).getAsJsonArray("templates")
             .asList().stream().map(t -> t.getAsJsonObject().get("name").getAsString()).toList();
+        if (names.isEmpty()) return new Page(names, null);
         String key = names.contains(selected) ? selected : names.getFirst();
         var signature = query(s -> s.parameters(Map.of("textDocument",document,"template",key)));
         var args = new LinkedHashMap<String,Object>();

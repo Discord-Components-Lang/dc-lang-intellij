@@ -34,3 +34,18 @@ JAVA_HOME=/opt/rustrover/jbr ./gradlew sdkTests buildPlugin
 ```
 
 [Заметки к выпуску](CHANGELOG.md) · [Apache-2.0](LICENSE)
+
+
+## Повторное использование элементов
+
+```dc
+component Greeting(user_name: String) {
+    text("Hello, $user_name!")
+}
+message Welcome(first: String, second: String) {
+    Greeting(user_name=first)
+    Greeting(user_name=second)
+}
+```
+
+Передайте `{"first":"Ada","second":"Lin"}` в `Welcome`. Два вызова создают два текста. Компоненты могут вызывать друг друга в пределах файла без рекурсии. Передавайте данные через параметры. В превью и при отправке выбирайте сообщение или форму. Внутри формы вызовы запрещены.

@@ -357,10 +357,10 @@ public class DcParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // (MESSAGE | MODAL) IDENT parameters? block
+  // (MESSAGE | MODAL | COMPONENT) IDENT parameters? block
   public static boolean declaration(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "declaration")) return false;
-    if (!nextTokenIs(builder_, "<declaration>", MESSAGE, MODAL)) return false;
+    if (!nextTokenIs(builder_, "<declaration>", MESSAGE, MODAL, COMPONENT)) return false;
     boolean result_, pinned_;
     Marker marker_ = enter_section_(builder_, level_, _NONE_, DECLARATION, "<declaration>");
     result_ = declaration_0(builder_, level_ + 1);
@@ -372,12 +372,13 @@ public class DcParser implements PsiParser, LightPsiParser {
     return result_ || pinned_;
   }
 
-  // MESSAGE | MODAL
+  // MESSAGE | MODAL | COMPONENT
   private static boolean declaration_0(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "declaration_0")) return false;
     boolean result_;
     result_ = consumeToken(builder_, MESSAGE);
     if (!result_) result_ = consumeToken(builder_, MODAL);
+    if (!result_) result_ = consumeToken(builder_, COMPONENT);
     return result_;
   }
 

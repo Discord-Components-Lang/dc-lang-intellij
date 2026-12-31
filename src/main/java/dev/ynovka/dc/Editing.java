@@ -18,7 +18,7 @@ public final class Editing {
             return new SyntaxHighlighterBase() {
                 public Lexer getHighlightingLexer() { return new DcLexer(); }
                 public TextAttributesKey[] getTokenHighlights(IElementType t) {
-                    if (t == MESSAGE || t == MODAL || t == FOR || t == IN || t == IF || t == ELSE || t == STRUCT || t == CONST) return pack(KEYWORD);
+                    if (t == COMPONENT || t == MESSAGE || t == MODAL || t == FOR || t == IN || t == IF || t == ELSE || t == STRUCT || t == CONST) return pack(KEYWORD);
                     if (t == COMMENT) return pack(LINE_COMMENT);
                     if (t == DcTypes.STRING) return pack(com.intellij.openapi.editor.DefaultLanguageHighlighterColors.STRING);
                     if (t == DcTypes.NUMBER) return pack(com.intellij.openapi.editor.DefaultLanguageHighlighterColors.NUMBER);

@@ -40,6 +40,7 @@ public interface DcTypes {
   IElementType LP = new DcElementType("(");
   IElementType LS = new DcElementType("[");
   IElementType LT = new DcElementType("<");
+  IElementType COMPONENT = new DcElementType("component");
   IElementType MESSAGE = new DcElementType("message");
   IElementType MODAL = new DcElementType("modal");
   IElementType NUMBER = new DcElementType("NUMBER");

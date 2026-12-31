@@ -187,6 +187,12 @@ public final class Tests {
             server.getTextDocumentService().didOpen(new DidOpenTextDocumentParams(new TextDocumentItem(uri,"dc",0,"message A { text(\"Hi\") }")));
             check(diagnostics.poll(5,TimeUnit.SECONDS).getDiagnostics().isEmpty(),"open");
             change("message A { text() }",false);
+            var reusable = change("""
+                component Greeting(who: String) { text(who) }
+                message A { Greeting("Ada") Greeting(who="Lin") }
+                """,true).load(null,Map.of());
+            check(reusable.names().equals(List.of("A")) && reusable.result().json().contains("Ada")
+                && reusable.result().json().contains("Lin"), reusable);
             var result=evaluate("message A(name: String) { text(\"🌟 Привет $name\") }");
             check(result.json().contains("🌟 Привет name"),result);
             check(evaluate("message A { text(\":heart:\") }").json().contains("❤"),"emoji");

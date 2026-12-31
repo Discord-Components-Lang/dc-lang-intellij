@@ -56,6 +56,12 @@ final class DcLexer extends LexerBase {
         if (letter(c) || c == '_') {
             while (identifierPart(peek())) end++;
             return switch (buffer.subSequence(start, end).toString()) {
+                case "component" -> {
+                    // Contextual keyword, also legal as a parameter or field.
+                    int next = end;
+                    while (next < limit && Character.isWhitespace(buffer.charAt(next))) next++;
+                    yield next < limit && Character.isUpperCase(buffer.charAt(next)) ? COMPONENT : IDENT;
+                }
                 case "message" -> MESSAGE;
                 case "modal" -> MODAL;
                 case "if" -> IF;

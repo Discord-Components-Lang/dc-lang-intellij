@@ -5,7 +5,7 @@
   elementTypeClass="dev.ynovka.dc.DcElementType"
   tokenTypeClass="dev.ynovka.dc.DcElementType"
   tokens=[
-    MESSAGE='message' MODAL='modal' FOR='for' IN='in' IF='if' ELSE='else' BANG='!' CONST='const' STRUCT='struct'
+    COMPONENT='component' MESSAGE='message' MODAL='modal' FOR='for' IN='in' IF='if' ELSE='else' BANG='!' CONST='const' STRUCT='struct'
     DOT='.' EQ='=' COLON=':' COMMA=','
     LP='(' RP=')' LB='{' RB='}' LT='<' GT='>' LS='[' RS=']'
     IDENT='regexp:[a-zA-Z_][a-zA-Z_0-9]*' NUMBER='regexp:[0-9]+'
@@ -17,7 +17,7 @@ file ::= (declaration | constant_decl | structure)*
 constant_decl ::= CONST IDENT (COLON type_name)? EQ value {pin=1}
 structure ::= STRUCT IDENT LB member* RB {pin=1}
 member ::= IDENT COLON type_name COMMA? {pin=1}
-declaration ::= (MESSAGE | MODAL) IDENT parameters? block {pin=1}
+declaration ::= (MESSAGE | MODAL | COMPONENT) IDENT parameters? block {pin=1}
 parameters ::= LP (parameter (COMMA parameter)* COMMA?)? RP {pin=1}
 parameter ::= IDENT (COLON type_name initializer? | initializer) {pin=1}
 private initializer ::= EQ value {pin=1}
