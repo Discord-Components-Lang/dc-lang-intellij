@@ -132,13 +132,30 @@ final class Preview extends UserDataHolderBase implements FileEditor {
             if (current != null) CopyPasteManager.getInstance().setContents(new StringSelection(current.json()));
         });
         timer.setRepeats(false);
-        document.addDocumentListener(new DocumentListener() {
-            public void documentChanged(DocumentEvent event) { generation++; copy.setEnabled(false); timer.restart(); }
+        com.intellij.openapi.editor.EditorFactory.getInstance().getEventMulticaster().addDocumentListener(new DocumentListener() {
+            public void documentChanged(DocumentEvent event) {
+                var changed = FileDocumentManager.getInstance().getFile(event.getDocument());
+                if (event.getDocument() != document && (changed == null || !"dc".equals(changed.getExtension()))) return;
+                generation++;
+                copy.setEnabled(false);
+                timer.restart();
+            }
         }, this);
         refreshFiles.setRepeats(false);
         project.getMessageBus().connect(this).subscribe(VirtualFileManager.VFS_CHANGES,new BulkFileListener() {
             @Override public void after(List<? extends VFileEvent> events) {
-                if (disposed || current==null) return;
+                if (disposed) return;
+                if (events.stream().anyMatch(e -> e.getPath().endsWith(".dc") ||
+                        e.getFile() != null && "dc".equals(e.getFile().getExtension()))) {
+                    for (var server : LspServerManager.getInstance(project).getServersForProvider(DcLsp.class)) {
+                        if (server.getState() == LspServerState.Running) server.sendNotification(s -> {
+                            s.getWorkspaceService().didChangeWatchedFiles(new org.eclipse.lsp4j.DidChangeWatchedFilesParams(List.of()));
+                            return kotlin.Unit.INSTANCE;
+                        });
+                    }
+                    timer.restart();
+                }
+                if (current==null) return;
                 for (var event : events) {
                     if (event.getPath().contains("/attachments/") || event.getPath().endsWith("/attachments")) {
                         if (!Attachments.urls(current.data()).isEmpty()) refreshFiles.restart();

@@ -15,6 +15,7 @@ public interface DcTypes {
   IElementType CONSTANT_DECL = new DcElementType("CONSTANT_DECL");
   IElementType DECLARATION = new DcElementType("DECLARATION");
   IElementType FUNCTION_ARGS = new DcElementType("FUNCTION_ARGS");
+  IElementType IMPORT_DECL = new DcElementType("IMPORT_DECL");
   IElementType LOOP = new DcElementType("LOOP");
   IElementType MEMBER = new DcElementType("MEMBER");
   IElementType PARAMETER = new DcElementType("PARAMETER");
@@ -27,6 +28,7 @@ public interface DcTypes {
   IElementType COLON = new DcElementType(":");
   IElementType COMMA = new DcElementType(",");
   IElementType COMMENT = new DcElementType("COMMENT");
+  IElementType COMPONENT = new DcElementType("component");
   IElementType CONST = new DcElementType("const");
   IElementType DOT = new DcElementType(".");
   IElementType ELSE = new DcElementType("else");
@@ -40,7 +42,6 @@ public interface DcTypes {
   IElementType LP = new DcElementType("(");
   IElementType LS = new DcElementType("[");
   IElementType LT = new DcElementType("<");
-  IElementType COMPONENT = new DcElementType("component");
   IElementType MESSAGE = new DcElementType("message");
   IElementType MODAL = new DcElementType("modal");
   IElementType NUMBER = new DcElementType("NUMBER");

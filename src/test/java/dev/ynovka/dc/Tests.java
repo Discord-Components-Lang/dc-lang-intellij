@@ -19,7 +19,8 @@ public final class Tests {
     static int checks;
     static Server server;
     static int version;
-    static final String uri = "file:///unsaved-%F0%9F%8C%9F.dc";
+    static final Path modules = Path.of("build/modules").toAbsolutePath();
+    static final String uri = modules.resolve("unsaved-🌟.dc").toUri().toASCIIString();
     static final BlockingQueue<PublishDiagnosticsParams> diagnostics = new LinkedBlockingQueue<>();
     static void check(boolean yes, Object reason) {
         if (!yes) throw new AssertionError(reason);
@@ -180,6 +181,9 @@ public final class Tests {
             launcher.startListening();
             server = launcher.getRemoteProxy();
             var init = new InitializeParams();
+            Files.createDirectories(modules);
+            Files.writeString(modules.resolve("shared.dc"), "const BRAND = \"DC\" struct Player { name:String } component Greeting(who:String) { text(who) }");
+            init.setWorkspaceFolders(List.of(new WorkspaceFolder(modules.toUri().toString(),"modules")));
             init.setCapabilities(new ClientCapabilities());
             server.initialize(init).get(5,TimeUnit.SECONDS);
             server.initialized(new InitializedParams());
@@ -187,6 +191,11 @@ public final class Tests {
             server.getTextDocumentService().didOpen(new DidOpenTextDocumentParams(new TextDocumentItem(uri,"dc",0,"message A { text(\"Hi\") }")));
             check(diagnostics.poll(5,TimeUnit.SECONDS).getDiagnostics().isEmpty(),"open");
             change("message A { text() }",false);
+            var imported = change("""
+                import { BRAND, Player, Greeting } from "./shared.dc"
+                message Main(p: Player) { Greeting(BRAND) }
+                """,true).load(null,Map.of());
+            check(imported.result().json().contains("DC"),imported);
             var reusable = change("""
                 component Greeting(who: String) { text(who) }
                 message A { Greeting("Ada") Greeting(who="Lin") }

@@ -8,6 +8,7 @@
         and mobile preview with four Discord themes, and JSON export.</p>
     ]]></description>
     <change-notes><![CDATA[
+        <p>0.3.0 · Explicit module imports, path completion, cross-file navigation and preview refresh.</p>
         <p>0.1.0 · Rust language server, live preview and JSON export. Twemoji graphics © Twitter and contributors, CC BY 4.0.</p>
     ]]></change-notes>
     <depends>com.intellij.modules.lsp</depends>

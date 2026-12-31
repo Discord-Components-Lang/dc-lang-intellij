@@ -360,7 +360,6 @@ public class DcParser implements PsiParser, LightPsiParser {
   // (MESSAGE | MODAL | COMPONENT) IDENT parameters? block
   public static boolean declaration(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "declaration")) return false;
-    if (!nextTokenIs(builder_, "<declaration>", MESSAGE, MODAL, COMPONENT)) return false;
     boolean result_, pinned_;
     Marker marker_ = enter_section_(builder_, level_, _NONE_, DECLARATION, "<declaration>");
     result_ = declaration_0(builder_, level_ + 1);
@@ -390,20 +389,42 @@ public class DcParser implements PsiParser, LightPsiParser {
   }
 
   /* ********************************************************** */
-  // (declaration | constant_decl | structure)*
+  // import_decl* (declaration | constant_decl | structure)*
   static boolean file(PsiBuilder builder_, int level_) {
     if (!recursion_guard_(builder_, level_, "file")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = file_0(builder_, level_ + 1);
+    result_ = result_ && file_1(builder_, level_ + 1);
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
+  }
+
+  // import_decl*
+  private static boolean file_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "file_0")) return false;
     while (true) {
       int pos_ = current_position_(builder_);
-      if (!file_0(builder_, level_ + 1)) break;
-      if (!empty_element_parsed_guard_(builder_, "file", pos_)) break;
+      if (!import_decl(builder_, level_ + 1)) break;
+      if (!empty_element_parsed_guard_(builder_, "file_0", pos_)) break;
+    }
+    return true;
+  }
+
+  // (declaration | constant_decl | structure)*
+  private static boolean file_1(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "file_1")) return false;
+    while (true) {
+      int pos_ = current_position_(builder_);
+      if (!file_1_0(builder_, level_ + 1)) break;
+      if (!empty_element_parsed_guard_(builder_, "file_1", pos_)) break;
     }
     return true;
   }
 
   // declaration | constant_decl | structure
-  private static boolean file_0(PsiBuilder builder_, int level_) {
-    if (!recursion_guard_(builder_, level_, "file_0")) return false;
+  private static boolean file_1_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "file_1_0")) return false;
     boolean result_;
     result_ = declaration(builder_, level_ + 1);
     if (!result_) result_ = constant_decl(builder_, level_ + 1);
@@ -431,6 +452,44 @@ public class DcParser implements PsiParser, LightPsiParser {
     if (!recursion_guard_(builder_, level_, "function_args_1")) return false;
     values(builder_, level_ + 1);
     return true;
+  }
+
+  /* ********************************************************** */
+  // 'import' LB IDENT (COMMA IDENT)* RB 'from' STRING
+  public static boolean import_decl(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "import_decl")) return false;
+    boolean result_, pinned_;
+    Marker marker_ = enter_section_(builder_, level_, _NONE_, IMPORT_DECL, "<import decl>");
+    result_ = consumeToken(builder_, "import");
+    pinned_ = result_; // pin = 1
+    result_ = result_ && report_error_(builder_, consumeTokens(builder_, -1, LB, IDENT));
+    result_ = pinned_ && report_error_(builder_, import_decl_3(builder_, level_ + 1)) && result_;
+    result_ = pinned_ && report_error_(builder_, consumeToken(builder_, RB)) && result_;
+    result_ = pinned_ && report_error_(builder_, consumeToken(builder_, "from")) && result_;
+    result_ = pinned_ && consumeToken(builder_, STRING) && result_;
+    exit_section_(builder_, level_, marker_, result_, pinned_, null);
+    return result_ || pinned_;
+  }
+
+  // (COMMA IDENT)*
+  private static boolean import_decl_3(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "import_decl_3")) return false;
+    while (true) {
+      int pos_ = current_position_(builder_);
+      if (!import_decl_3_0(builder_, level_ + 1)) break;
+      if (!empty_element_parsed_guard_(builder_, "import_decl_3", pos_)) break;
+    }
+    return true;
+  }
+
+  // COMMA IDENT
+  private static boolean import_decl_3_0(PsiBuilder builder_, int level_) {
+    if (!recursion_guard_(builder_, level_, "import_decl_3_0")) return false;
+    boolean result_;
+    Marker marker_ = enter_section_(builder_);
+    result_ = consumeTokens(builder_, 0, COMMA, IDENT);
+    exit_section_(builder_, marker_, null, result_);
+    return result_;
   }
 
   /* ********************************************************** */
