@@ -1,12 +1,25 @@
-[English](README.md) · **Русский**
+<div align="center">
+  <p><strong>Русский</strong> · <a href="README.md">English</a></p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset=".github/logo-light.svg">
+    <img alt="DC Lang" src=".github/logo-light.svg" width="420">
+  </picture>
+  <p>IntelliJ Platform · Проверяйте сообщения и формы .dc прямо во время редактирования.</p>
+</div>
 
-# Discord Components Lang · IntelliJ Platform
+<div align="center">
 
-Создавайте сообщения и формы Discord Components V2 в файлах .dc. Проверяйте несохранённые правки в превью и экспортируйте результат в JSON.
+[![release-v0.3.0](https://img.shields.io/badge/release-v0.3.0-5865f2)](https://github.com/Discord-Components-Lang/dc-lang-intellij/releases/tag/v0.3.0) [![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-286a92)](LICENSE)
+
+<a href="#установка">Установка</a> · <a href="#пример-welcomedc">Пример Welcome.dc</a> · <a href="#сборка-и-тесты">Сборка и тесты</a> · <a href="#модули">Модули</a>
+</div>
+
+---
 
 ## Установка
 
-Скачайте архив для своей ОС и процессора из [Releases](https://github.com/Discord-Components-Lang/dc-lang-intellij/releases). Внутри уже есть dcl-lsp. Устанавливать Rust не нужно. В **Settings → Plugins → Install Plugin from Disk** выберите ZIP. Нужна сборка 263+ с модулем LSP. Если установлен плагин 0.4.1, удалите его перед установкой 0.1.0. Идентификатор сохранён.
+Скачайте архив для своей ОС и процессора из [Releases](https://github.com/Discord-Components-Lang/dc-lang-intellij/releases/tag/v0.3.0). Внутри уже есть dcl-lsp. Устанавливать Rust не нужно. В **Settings → Plugins → Install Plugin from Disk** выберите ZIP. Нужна сборка 263+ с модулем LSP. Если установлен плагин 0.4.1, удалите его перед установкой 0.3.0. Идентификатор сохранён.
 
 ## Пример Welcome.dc
 
